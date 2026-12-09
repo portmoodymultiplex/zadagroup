@@ -22,7 +22,8 @@
 <link rel="stylesheet" href="/assets/css/style.css" />
 
 <link rel="stylesheet" href="/assets/css/editorial.css" />
-<style>.pmr-take p + p { margin-top: 0.9rem; }</style>
+<style>.pmr-take p + p { margin-top: 0.9rem; }
+@media (prefers-reduced-motion: reduce) { .pmr-hero__photo--video { background: url('/assets/images/journal/boc-dec-2026-cover-poster.jpg') center / cover no-repeat !important; } }</style>
 
 <script type="application/ld+json">
 {
@@ -75,7 +76,11 @@
 
   <!-- ======================= HERO ======================= -->
   <header class="pmr-hero">
-    <div class="pmr-hero__photo" aria-hidden="true" style="background-image:linear-gradient(rgba(11,12,14,.55),rgba(11,12,14,.55)),url('/assets/images/journal/boc-dec-2026-cover.jpg');background-position:center 45%"></div>
+    <div class="pmr-hero__photo pmr-hero__photo--video" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="/assets/images/journal/boc-dec-2026-cover-poster.jpg" disablepictureinpicture>
+        <source src="/assets/video/journal/boc-dec-2026-cover.mp4" type="video/mp4" />
+      </video>
+    </div>
     <div class="pmr-hero__inner wrap">
       <h1>Bank of Canada raises rates again <em>to end 2026.</em></h1>
       <hr class="rule" />
@@ -440,6 +445,7 @@
 </footer>
 
 <script src="/assets/js/main.js"></script>
+<script>(function(){var v=document.querySelector('.pmr-hero__photo--video video');if(!v||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;v.muted=true;v.defaultMuted=true;var k=function(){var p=v.play();if(p&&p.catch)p.catch(function(){});};k();v.addEventListener('canplay',k,{once:true});document.addEventListener('touchstart',k,{once:true,passive:true});})();</script>
 <script>
 (function () {
   /* ---------- Reveal on scroll ---------- */
