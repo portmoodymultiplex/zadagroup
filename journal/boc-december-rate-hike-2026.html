@@ -22,28 +22,85 @@
 <link rel="stylesheet" href="/assets/css/style.css" />
 
 <link rel="stylesheet" href="/assets/css/editorial.css" />
-<style>.zs-chart{max-width:900px;margin:2.6rem auto 0;padding:2rem 2rem 1.6rem;border:1px solid rgba(168,140,108,.3)}
-.zs-chart__title{font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:#a88c6c;margin:0 0 1.6rem}
-.zs-row{display:grid;grid-template-columns:90px 1fr 110px;gap:14px;align-items:center;margin-bottom:1.1rem}
-.zs-yr{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-.zs-track{display:flex;height:54px}
-.zs-th,.zs-sp{display:flex;align-items:center;padding:0 10px;font-size:.82rem;white-space:nowrap;overflow:hidden;transform-origin:left;transition:transform 1.1s ease}
-.zs-th{background:rgba(243,239,232,.14)}
+<style>
+.ch-intro{padding:3.2rem 0 1rem}
+.pmr p.ch-lead{font-family:var(--serif);font-size:clamp(1.35rem,3.6vw,1.75rem);line-height:1.35;color:var(--text,#ece8e2);margin:0 0 2rem}
+.ch-index{list-style:none;margin:0;padding:0;border-top:1px solid rgba(168,140,108,.3)}
+.ch-index a{display:flex;align-items:baseline;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(168,140,108,.3);text-decoration:none;color:inherit;font-size:.95rem}
+.ch-index span{font-size:.72rem;letter-spacing:.2em;color:#a88c6c;width:1.8rem}
+.ch-index b{margin-left:auto;font-family:var(--serif);font-weight:400;font-size:1.35rem;color:#d9be98}
+.ch{padding:0 0 4.5rem}
+.ch--plain{padding-top:4.5rem;border-top:1px solid rgba(168,140,108,.18)}
+.ch-photo{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:0 0 2.4rem;margin-bottom:2.6rem;background:linear-gradient(to bottom,rgba(11,12,14,.15) 0%,rgba(11,12,14,.35) 45%,#0b0c0e 100%),var(--bg) center/cover no-repeat}
+.ch-photo--short{min-height:48vh}
+@media (min-width:900px){.ch-photo{background-image:linear-gradient(to bottom,rgba(11,12,14,.15) 0%,rgba(11,12,14,.35) 45%,#0b0c0e 100%),var(--bg-lg);min-height:70vh}.ch-photo--short{min-height:56vh}}
+.ch-photo .wrap{width:100%}
+@media (max-width:640px){.ch-tag{letter-spacing:.16em;font-size:.66rem}}
+.ch-photo--chair{background-position:center 80%}
+.pmr .ch--cta .ch-cap{margin-top:1.2rem}
+.ch-photo h2,.ch-photo .ch-tag{text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.pmr .ch h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.1rem,6.5vw,3.4rem);line-height:1.05;margin:.6rem 0 0;text-align:left}
+.pmr .ch h2 em{color:#d9be98}
+.ch-tag{display:flex;white-space:nowrap;align-items:center;gap:.7rem;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:#d9be98;margin:0}
+.ch-tag i{display:inline-block;width:28px;height:1px;background:#a88c6c}
+.ch-def{font-size:1.05rem;line-height:1.55;margin:0 0 1.6rem}
+.ch-big{display:flex;align-items:baseline;flex-wrap:wrap;gap:.6rem;font-family:var(--serif);font-size:clamp(3.4rem,15vw,6rem);line-height:1;color:#d9be98;margin:1.8rem 0 .8rem}
+.ch-big .from{color:rgba(243,239,232,.45);font-size:.55em}.ch-big .arrow{font-size:.45em;color:rgba(243,239,232,.45)}
+.pmr .ch-cap{font-size:1rem;line-height:1.55;opacity:.8;margin:0 0 1.6rem;max-width:40ch}
+.ch-pts{list-style:none;padding:0;margin:1.6rem 0}
+.ch-pts li{position:relative;padding:.9rem 0 .9rem 1.4rem;border-top:1px solid rgba(243,239,232,.1);line-height:1.5}
+.ch-pts li:last-child{border-bottom:1px solid rgba(243,239,232,.1)}
+.ch-pts li::before{content:"";position:absolute;left:0;top:1.55rem;width:7px;height:7px;background:#a88c6c;border-radius:50%}
+.ch-pts b,.ch-note b{color:#f3efe8;font-weight:600}
+.ch-more{margin-top:1.6rem;border:1px solid rgba(168,140,108,.3)}
+.ch-more summary{cursor:pointer;list-style:none;padding:1rem 1.2rem;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:#d9be98;display:flex;justify-content:space-between}
+.ch-more summary::-webkit-details-marker{display:none}
+.ch-more summary::after{content:"+";font-size:1.1rem;letter-spacing:0}
+.ch-more[open] summary::after{content:"\2212"}
+.pmr .ch-more p{padding:0 1.2rem;font-size:.9rem;line-height:1.6;opacity:.75;margin:0 0 1rem}
+.ch-pay{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(168,140,108,.3)}
+.ch-pay>div{padding:1.4rem 1.2rem;display:flex;flex-direction:column;gap:.35rem}
+.ch-pay .now{background:rgba(168,140,108,.12);border-left:1px solid rgba(168,140,108,.3)}
+.ch-pay .lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.ch-pay .num{font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.2rem);line-height:1;color:#f3efe8}
+.ch-pay .now .num{color:#d9be98}
+.pmr .ch-pay + .ch-cap{margin-top:1rem}
+.ch-more summary{align-items:center}
+.ch-pay .sub{font-size:.8rem;opacity:.65}
+.pmr .ch-note{margin:1.4rem 0 0;padding:1rem 0 1rem 1.1rem;border-left:2px solid #a88c6c;line-height:1.55}
+.ch-trio{display:grid;gap:0;border-top:1px solid rgba(168,140,108,.3)}
+.ch-trio>div{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid rgba(168,140,108,.3)}
+.ch-trio .num{font-family:var(--serif);font-size:2.2rem;color:#d9be98;line-height:1}
+.ch-trio .lbl{font-size:.92rem;line-height:1.45;opacity:.8}
+.pmr .ch-src{font-size:.78rem;opacity:.55;margin-top:1.4rem}
+.ch-cards{display:grid;gap:1rem;margin-top:2rem}
+@media (min-width:700px){.ch-cards{grid-template-columns:1fr 1fr}}
+.ch-cards>div{padding:1.4rem;border:1px solid rgba(168,140,108,.3);background:rgba(243,239,232,.03)}
+.pmr .ch-cards h3{font-family:var(--serif);font-weight:400;font-size:1.35rem;color:#d9be98;margin:0 0 .5rem}
+.pmr .ch-cards p{margin:0;line-height:1.5;font-size:.95rem;opacity:.85}
+.ch--cta{padding:6rem 0 5rem;background:linear-gradient(rgba(11,12,14,.78),rgba(11,12,14,.9)),var(--bg) center/cover no-repeat}
+@media (min-width:900px){.ch--cta{background-image:linear-gradient(rgba(11,12,14,.75),rgba(11,12,14,.88)),var(--bg-lg)}}
+.ch--cta .ch-tag{margin-bottom:.4rem}
+.zs-chart{margin:1.8rem 0 0;padding:1.4rem 1.2rem 1.1rem;border:1px solid rgba(168,140,108,.3)}
+.zs-row{display:grid;grid-template-columns:4.6rem 1fr;gap:12px;align-items:center;margin-bottom:.9rem}
+.zs-yr{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.zs-track{display:flex;height:46px}
+.zs-th,.zs-sp{display:flex;align-items:center;padding:0 10px;font-size:.8rem;white-space:nowrap;overflow:hidden;transform-origin:left;transition:transform 1.1s ease}
+.zs-th{background:rgba(243,239,232,.16)}
 .zs-sp{background:#a88c6c;color:#0b0c0e;font-weight:600}
-.zs-tot{font-size:.85rem;text-align:right}
 @media (prefers-reduced-motion:no-preference){.rv:not(.in) .zs-th,.rv:not(.in) .zs-sp{transform:scaleX(0)}.rv.in .zs-sp{transition-delay:.35s}}
-.zs-key{display:flex;flex-wrap:wrap;gap:1.4rem;font-size:.75rem;opacity:.75;margin-top:1rem}
-.zs-key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(243,239,232,.4)}
-.zs-key .k-th::before{background:rgba(243,239,232,.14)}
-.zs-key .k-sp::before{background:#a88c6c;border-color:#a88c6c}
-.zs-ppl{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin:2.2rem 0 1.6rem}
-.zs-p{display:flex;gap:1.1rem;align-items:center}
-.zs-p img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:1px solid rgba(168,140,108,.55)}
-.zs-p b{display:block;font-family:var(--serif);font-weight:400;font-size:1.5rem}
-.zs-p span{display:block;font-size:.85rem;opacity:.7;margin-top:.25rem}
-.pmr p.zs-one{margin-top:.4rem;font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.7rem);color:#d9be98}
-.zs-btn{display:inline-block;margin-top:1.2rem;padding:16px 30px;background:#0e2f24;color:#e6d2b0 !important;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(168,140,108,.5)}
-@media (max-width:640px){.zs-row{grid-template-columns:64px 1fr;}.zs-tot{grid-column:2;text-align:left;margin-top:-.6rem}.zs-th span,.zs-sp span{font-size:.68rem}.zs-ppl{grid-template-columns:1fr}.zs-chart{padding:1.4rem 1rem}}
+.zs-key{display:flex;gap:1.2rem;font-size:.72rem;opacity:.75;margin-top:.4rem}
+.zs-key span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.zs-key .k-th::before{background:rgba(243,239,232,.16)}
+.zs-key .k-sp::before{background:#a88c6c}
+.zs-ppl{display:grid;gap:1.2rem;margin:2rem 0}
+@media (min-width:640px){.zs-ppl{grid-template-columns:1fr 1fr}}
+.zs-p{display:flex;gap:1rem;align-items:center}
+.zs-p img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:1px solid rgba(168,140,108,.55)}
+.zs-p b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem}
+.zs-p span{display:block;font-size:.82rem;opacity:.7;margin-top:.2rem}
+.zs-btn{display:block;text-align:center;padding:18px 24px;background:#0e2f24;color:#e6d2b0 !important;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(168,140,108,.5)}
+@media (min-width:640px){.zs-btn{display:inline-block}}
 .pmr-take p + p { margin-top: 0.9rem; }
 @media (prefers-reduced-motion: reduce) { .pmr-hero__photo--video { background: url('/assets/images/journal/boc-dec-2026-cover-poster.jpg') center / cover no-repeat !important; } }</style>
 
@@ -117,7 +174,7 @@
           <div class="pmr-byline__lic"><em>Not a licensed REALTOR®</em> | Communications and Community Relations</div>
         </div>
         <div class="pmr-byline__meta">
-          <span>Published Dec 9, 2026</span><span>5 minute read</span>
+          <span>Published Dec 9, 2026</span><span>4 minute read</span>
         </div>
       </div>
       <div class="pmr-share" aria-label="Get in touch with Zada Group">
@@ -127,230 +184,148 @@
         <a href="/about/zada-group" aria-label="About Zada Group"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19.5a4 4 0 0 1-2.8-6.8l2.1-2.1 1.4 1.4-2.1 2.1a2 2 0 1 0 2.8 2.8l2.1-2.1 1.4 1.4-2.1 2.1a4 4 0 0 1-2.8 1.2zm7.7-5.9-1.4-1.4 2.1-2.1a2 2 0 1 0-2.8-2.8L12 9.4 10.6 8l2.1-2.1a4 4 0 0 1 5.7 5.7l-2.2 2z"/></svg></a>
       </div>
     </div>
-    <a class="scroll" href="#numbers">The numbers</a>
+    <a class="scroll" href="#ch1">Start reading</a>
   </header>
 
   <!-- ======================= INTRO ======================= -->
-  <section class="pmr-intro">
-    <div class="wrap">
-      <div class="pmr-intro__in rv">
-        <p>On December 9, the Bank of Canada raised its policy rate from 2.50% to 2.75%, its second consecutive increase. That puts renewed upward pressure on variable mortgage rates and borrowing costs.</p>
-        <p>That's the headline. For homeowners moving up, rates are only part of the equation. When you sell one home to buy another, what matters just as much is the difference between the two prices, and in Port Moody that difference got smaller this year.</p>
-        <p>Below: what we call the Upgrade Spread, the Port Moody numbers behind it, what it means for your payments, and the market you'd be selling and buying in.</p>
-      </div>
+  <section class="ch-intro">
+    <div class="wrap narrow rv">
+      <p class="ch-lead">The Bank of Canada raised rates again today. That's the headline. But if you're selling one home to buy a bigger one, the rate is only half the story.</p>
+      <ol class="ch-index">
+        <li><a href="#ch1"><span>01</span>The rate<b>2.75%</b></a></li>
+        <li><a href="#ch2"><span>02</span>The Upgrade Spread<b>~$65,800</b></a></li>
+        <li><a href="#ch3"><span>03</span>Your payment<b>~$60 less</b></a></li>
+        <li><a href="#ch4"><span>04</span>The market<b>9.9%</b></a></li>
+        <li><a href="#ch5"><span>05</span>What we'd do<b>4 moves</b></a></li>
+      </ol>
     </div>
   </section>
 
-  <!-- ======================= STAT PANEL ======================= -->
-  <section class="wrap" id="numbers" aria-label="Key numbers">
-    <div class="pmr-panel rv">
-      <div class="pmr-panel__grid">
-        <div class="pmr-stat">
-          <div class="num">2.75%</div>
-          <div class="lbl gold">Bank of Canada policy rate<br/>Up from 2.50%, second hike in a row</div>
-        </div>
-        <div class="pmr-stat">
-          <div class="num">~$65,800</div>
-          <div class="lbl">Less to bridge the gap from a<br/>Port Moody townhouse to detached</div>
-        </div>
-        <div class="pmr-stat">
-          <div class="num">9.9%</div>
-          <div class="lbl gold">Detached sales-to-active ratio<br/>Greater Vancouver, November</div>
-        </div>
-        <div class="pmr-stat">
-          <div class="num">25.4%</div>
-          <div class="lbl">Active listings above<br/>the 10-year seasonal average</div>
-        </div>
-      </div>
-      <div class="pmr-panel__foot">
-        <div>Port Moody detached<br/>$1,917,000, down 7.6%</div>
-        <div>Port Moody townhouse<br/>$895,900, down 9.3%</div>
-        <div>Next rate decision<br/>January 27, 2027</div>
-      </div>
-      <p class="pmr-panel__src">Bank of Canada, December 9, 2026. Greater Vancouver REALTORS® MLS® Home Price Index, November 2026, released December 2, 2026. Year-over-year changes are November 2026 compared with November 2025.</p>
+  <!-- ======================= 01 RATE ======================= -->
+  <section class="ch ch--plain" id="ch1">
+    <div class="wrap narrow">
+      <p class="ch-tag rv">01 <i></i> The rate</p>
+      <h2 class="rv">Rates went up. <em>Again.</em></h2>
+      <div class="ch-big rv"><span class="from">2.50%</span><span class="arrow">&rarr;</span><span>2.75%</span></div>
+      <p class="ch-cap rv">Bank of Canada policy rate, December 9, 2026. The second hike in a row.</p>
+      <ul class="ch-pts rv">
+        <li>Variable mortgages and HELOCs follow it.</li>
+        <li>On an adjustable payment, figure about <b>$14 more a month per $100,000</b> owed.</li>
+        <li>Next decision: <b>January 27, 2027</b>.</li>
+      </ul>
+      <details class="ch-more rv">
+        <summary>Why the Bank raised</summary>
+        <p>The economy grew at a 2.4% pace through the first three quarters of 2026, well above earlier estimates, and inflation hit 3.1% in October on higher gas prices. The Bank wants to stop energy costs from spreading into everything else. Governor Tiff Macklem said the October and December hikes put the rate in the middle of the neutral range, where it neither speeds up nor slows down the economy.</p>
+        <p>The $14 figure assumes a variable rate moving from 3.95% to 4.20% on a 25-year amortization. On a fixed-payment variable, your payment stays the same and more of it goes to interest.</p>
+      </details>
     </div>
   </section>
 
-  <!-- ======================= SHORT VERSION ======================= -->
-  <section class="pmr-sec first">
-    <div class="wrap">
-      <div class="pmr-head rv">
-        <h2>If you read nothing else, <em>read this</em></h2>
-      </div>
-      <div class="pmr-short rv">
-        <div>
-          <p class="n">One</p>
-          <p><strong>Borrowing costs rose.</strong> The policy rate is now 2.75%. On an adjustable-payment variable mortgage, that's roughly $14 more a month per $100,000 owed on a 25-year amortization.</p>
-        </div>
-        <div>
-          <p class="n">Two</p>
-          <p><strong>The cost of moving up fell.</strong> In Port Moody, the gap between the benchmark townhouse and the benchmark detached home narrowed by about $65,800 over the past year.</p>
-        </div>
-        <div>
-          <p class="n">Three</p>
-          <p><strong>Look at both sides of the move.</strong> In our illustration, financing that smaller gap costs slightly less per month today than it did a year ago, even with higher rates.</p>
-        </div>
+  <!-- ======================= 02 SPREAD ======================= -->
+  <section class="ch" id="ch2">
+    <div class="ch-photo" style="--bg:url('/assets/images/journal/boc/portmoody-900.jpg');--bg-lg:url('/assets/images/journal/boc/portmoody-1800.jpg')" role="img" aria-label="Aerial view of Port Moody and Burrard Inlet">
+      <div class="wrap narrow">
+        <p class="ch-tag">02 <i></i> The Upgrade Spread</p>
+        <h2>The gap to move up <em>got smaller.</em></h2>
       </div>
     </div>
-  </section>
-
-  <!-- ======================= UPGRADE SPREAD ======================= -->
-  <section class="pmr-sec alt" id="spread">
-    <div class="wrap">
-      <div class="pmr-head rv">
-        <h2>The Upgrade <em>Spread</em></h2>
-        <p>The difference between what your home is worth and what your next home costs. When you sell one home to buy another, that number often matters as much as either price on its own.</p>
-      </div>
+    <div class="wrap narrow">
+      <p class="ch-def rv">The <b>Upgrade Spread</b> is the difference between what your home is worth and what your next home costs.</p>
+      <div class="ch-big rv"><span>~$65,800</span></div>
+      <p class="ch-cap rv">Less to bridge from a typical Port Moody townhouse to a typical detached home, compared with a year ago.</p>
 
       <div class="zs-chart rv" role="img" aria-label="Port Moody benchmark prices. November 2025: townhouse about $987,800, detached about $2,074,700, spread about $1,086,900. November 2026: townhouse $895,900, detached $1,917,000, spread $1,021,100.">
-        <p class="zs-chart__title">Port Moody, townhouse to detached</p>
         <div class="zs-row">
           <div class="zs-yr">Nov 2025*</div>
-          <div class="zs-track"><div class="zs-th" style="width:47.6%"><span>~$987,800</span></div><div class="zs-sp" style="width:52.4%"><span>~$1,086,900</span></div></div>
-          <div class="zs-tot">~$2,074,700</div>
+          <div class="zs-track"><div class="zs-th" style="width:47.6%"></div><div class="zs-sp" style="width:52.4%"><span>~$1,086,900</span></div></div>
         </div>
         <div class="zs-row">
           <div class="zs-yr">Nov 2026</div>
-          <div class="zs-track"><div class="zs-th" style="width:43.2%"><span>$895,900</span></div><div class="zs-sp" style="width:49.2%"><span>$1,021,100</span></div></div>
-          <div class="zs-tot">$1,917,000</div>
+          <div class="zs-track"><div class="zs-th" style="width:43.2%"></div><div class="zs-sp" style="width:49.2%"><span>$1,021,100</span></div></div>
         </div>
-        <div class="zs-key"><span class="k-th">Townhouse benchmark</span><span class="k-sp">Upgrade Spread</span><span>Total = detached benchmark</span></div>
+        <div class="zs-key"><span class="k-th">Townhouse</span><span class="k-sp">Upgrade Spread</span></div>
       </div>
 
-      <div class="pmr-explain" style="margin-top:3rem">
-        <div class="rv">
-          <div class="pmr-gap__big">~$65,800 less to bridge the price gap</div>
-          <p style="margin-top:1.2rem">Both property types declined in value, but detached homes lost more in dollar terms.</p>
-          <div class="pmr-gap__rows">
-            <div><span>Townhouse decline</span><span>~$91,900</span></div>
-            <div><span>Detached decline</span><span>~$157,700</span></div>
-            <div><span>Spread narrowed</span><span>~$65,800</span></div>
-          </div>
-          <p style="margin-top:1.4rem">The same spread narrowed by about $45,700 in Coquitlam and about $54,900 in Port Coquitlam.</p>
-        </div>
-        <div class="rv">
-          <h3>Why it narrows in a falling market</h3>
-          <p>When two homes fall by a similar percentage, the more expensive one loses more in dollars. That's how someone moving up can come out ahead even when their own home is worth less.</p>
-          <p>A simple illustration: a $1,000,000 townhouse and a $1,800,000 detached home both fall 10%. The townhouse loses $100,000, the detached home loses $180,000, and the cost of upgrading drops from $800,000 to $720,000.</p>
-          <p>That won't hold for every market or every pair of homes, which is why we checked it against the real Port Moody numbers above.</p>
-        </div>
-      </div>
-      <p class="rv" style="margin-top:2rem;font-size:.88rem;opacity:.7">*GVR MLS® HPI benchmarks, November 2026. November 2025 values are estimated from GVR's reported one-year changes (townhouse down 9.3%, detached down 7.6%) and rounded. GVR revises past index values, so its originally published November 2025 benchmarks ($986,400 townhouse, $2,089,600 detached) imply a larger narrowing of about $82,100. We use the revised basis for a like-for-like comparison. Benchmarks are indicators of a typical home, not sale prices.</p>
+      <ul class="ch-pts rv">
+        <li>Both fell in value. Detached fell more in dollars: <b>~$157,700</b> vs <b>~$91,900</b>.</li>
+        <li>Same story nearby: <b>~$45,700</b> narrower in Coquitlam, <b>~$54,900</b> in Port Coquitlam.</li>
+      </ul>
+      <details class="ch-more rv">
+        <summary>How we calculated it</summary>
+        <p>When two homes fall by a similar percentage, the pricier one loses more in dollars. Example: a $1M townhouse and a $1.8M detached home both drop 10%. The gap between them shrinks from $800,000 to $720,000.</p>
+        <p>Port Moody benchmarks, November 2026: townhouse $895,900 (down 9.3%), detached $1,917,000 (down 7.6%). *November 2025 values (~$987,800 and ~$2,074,700) are estimated from GVR's reported one-year changes and rounded. GVR revises past index values; its originally published November 2025 benchmarks ($986,400 and $2,089,600) imply a larger narrowing of about $82,100. We use the revised basis for a like-for-like comparison. Benchmarks describe a typical home, not a sale price.</p>
+      </details>
     </div>
   </section>
 
-  <!-- ======================= PAYMENTS ======================= -->
-  <section class="pmr-sec" id="payments">
-    <div class="wrap">
-      <div class="pmr-head rv">
+  <!-- ======================= 03 PAYMENTS ======================= -->
+  <section class="ch" id="ch3">
+    <div class="ch-photo ch-photo--short ch-photo--chair" style="--bg:url('/assets/images/journal/boc/chair-900.jpg');--bg-lg:url('/assets/images/journal/boc/chair-1800.jpg')" role="img" aria-label="Dark modern living room">
+      <div class="wrap narrow">
+        <p class="ch-tag">03 <i></i> Your payment</p>
         <h2>Higher rates. <em>Nearly unchanged payments.</em></h2>
-        <p>Here's what the extra borrowing on that price gap looks like, a year ago and today.</p>
-      </div>
-      <div class="pmr-explain">
-        <div class="rv">
-          <div class="pmr-gap__rows">
-            <div><span>A year ago, $1,086,900 at 3.70%</span><span>about $5,542 a month</span></div>
-            <div><span>Today, $1,021,100 at 4.20%</span><span>about $5,482 a month</span></div>
-          </div>
-          <p style="margin-top:1rem;font-size:.88rem;opacity:.7">Monthly principal and interest on the price gap only, not your full mortgage payment. The rates of 3.70% and 4.20% are hypothetical, roughly 0.75% below prime at December 2025's 4.45% and at 4.95% if lenders match today's increase. 25-year amortization, monthly payments, semi-annual compounding.</p>
-        </div>
-        <div class="rv">
-          <h3>What that does and doesn't mean</h3>
-          <p>In this example, a smaller price gap offsets the increase in borrowing costs. That's a narrow claim, and it's meant to be.</p>
-          <p>It doesn't include your existing mortgage, your equity, whether you qualify, property transfer tax, commissions, legal fees, a possible mortgage penalty or the cost of moving. Each of those changes the real picture, which is why we look at them one move at a time.</p>
-          <div class="pmr-define">
-            <p><b>Two different variables.</b> Borrowing costs can change over time. The price you pay for a home is locked in when you buy it.</p>
-          </div>
-        </div>
       </div>
     </div>
-  </section>
-
-  <!-- ======================= MARKET ======================= -->
-  <section class="pmr-sec alt" id="market">
     <div class="wrap narrow">
-      <div class="pmr-head rv">
-        <h2>The market <em>behind the numbers</em></h2>
+      <div class="ch-pay rv">
+        <div><span class="lbl">A year ago</span><span class="num">$5,542</span><span class="sub">$1,086,900 at 3.70%</span></div>
+        <div class="now"><span class="lbl">Today</span><span class="num">$5,482</span><span class="sub">$1,021,100 at 4.20%</span></div>
       </div>
-      <div class="rv">
-        <ul class="facts">
-          <li><b>Negotiating power has shifted.</b> Detached homes across the Greater Vancouver REALTORS® area recorded a sales-to-active-listings ratio of just 9.9% in November, signalling relatively weak buyer demand. GVR links a ratio below 12% for a sustained period with downward pressure on prices.</li>
-          <li><b>More inventory. Less competition.</b> Active listings were 25.4% above the 10-year seasonal average, while the 1,741 sales were 23.4% below it.</li>
-          <li><b>It cuts both ways.</b> These conditions also affect the home you're selling. Pricing, timing and the relationship between both properties remain critical. Attached homes sold at a 13.5% ratio, slightly firmer than detached.</li>
-          <li><b>The spread is not permanent.</b> Changes in demand, inventory, prices and borrowing costs can widen or narrow it again.</li>
-        </ul>
-      </div>
+      <p class="ch-cap rv">Monthly cost of borrowing just the price gap. The smaller gap more than offsets the higher rate.</p>
+      <p class="ch-note rv"><b>Rates can change later. The price you pay is locked in when you buy.</b></p>
+      <details class="ch-more rv">
+        <summary>The fine print</summary>
+        <p>Principal and interest on the Upgrade Spread only, not your full mortgage payment. The 3.70% and 4.20% rates are hypothetical, roughly 0.75% below prime at December 2025's 4.45% and at 4.95% if lenders match today's increase. 25-year amortization, monthly payments, semi-annual compounding.</p>
+        <p>It doesn't include your existing mortgage, equity, qualification, property transfer tax, commissions, legal fees, a possible mortgage penalty or moving costs. Each one changes the real picture, which is why we run it one move at a time.</p>
+      </details>
     </div>
   </section>
 
-  <!-- ======================= WHY ======================= -->
-  <section class="pmr-sec" id="why">
-    <div class="wrap">
-      <div class="pmr-head rv">
-        <h2>Why the Bank <em>raised again</em></h2>
-        <p>Two reasons, and neither one is about housing.</p>
-      </div>
-      <div class="pmr-explain">
-        <div class="rv">
-          <h3>The economy is stronger than it looked</h3>
-          <p>New Statistics Canada data shows the economy grew at a 2.4% pace through the first three quarters of 2026, well above earlier estimates. That means less slack in the economy, and less reason to keep rates low to support it.</p>
-          <p>The Bank still expects growth to slow this quarter as new US tariffs drag on exports, then pick up again early next year.</p>
-        </div>
-        <div class="rv">
-          <h3>Energy prices are the worry</h3>
-          <p>Inflation was 3.1% in October, pushed up by gas prices. The Bank's concern is that higher energy costs start showing up in everything else. Raising rates now is meant to stop that before it starts.</p>
-          <div class="pmr-define">
-            <p><b>The neutral zone.</b> Governor Tiff Macklem said the October and December hikes together put the rate in the middle of the range that neither speeds up nor slows down the economy.</p>
-          </div>
-        </div>
+  <!-- ======================= 04 MARKET ======================= -->
+  <section class="ch" id="ch4">
+    <div class="ch-photo ch-photo--short" style="--bg:url('/assets/images/journal/boc/vancouver-900.jpg');--bg-lg:url('/assets/images/journal/boc/vancouver-1800.jpg')" role="img" aria-label="Aerial view of Vancouver at sunset">
+      <div class="wrap narrow">
+        <p class="ch-tag">04 <i></i> The market</p>
+        <h2>Buyers have <em>room to negotiate.</em></h2>
       </div>
     </div>
-  </section>
-
-  <!-- ======================= WHAT TO DO ======================= -->
-  <section class="pmr-sec alt" id="perspective">
     <div class="wrap narrow">
-      <div class="pmr-head rv">
-        <h2>What we'd do <em>right now</em></h2>
+      <div class="ch-trio rv">
+        <div><span class="num">9.9%</span><span class="lbl">Detached sales-to-active ratio. Under 12% tends to pull prices down.</span></div>
+        <div><span class="num">+25.4%</span><span class="lbl">Active listings above the 10-year November average.</span></div>
+        <div><span class="num">23.4%</span><span class="lbl">Fewer sales than the 10-year November average.</span></div>
       </div>
-      <div class="pmr-take rv">
-        <div>
-          <h3>If you're thinking of moving up</h3>
-          <p>Look at both sides of the move together: what your home is likely to sell for and what your next one costs. The rate gets the headlines, but the Upgrade Spread is the number that decides what the move really costs you.</p>
-        </div>
-        <div>
-          <h3>If you're on a variable or a HELOC</h3>
-          <p>Check what your new payment or interest cost will be this month. If the higher number makes you nervous, talk to your mortgage professional about the cost of locking in versus riding it out.</p>
-        </div>
-        <div>
-          <h3>If you renew in 2027</h3>
-          <p>Start the conversation now. Many lenders will hold a rate for up to 120 days, and knowing your options early means you're choosing, not reacting.</p>
-        </div>
-        <div>
-          <h3>If you're selling</h3>
-          <p>Price for the market you're in, not the one from two years ago. With listings well above the 10-year average, buyers have options, and the homes that sell are the ones priced and presented right from day one.</p>
-        </div>
+      <p class="ch-note rv"><b>It cuts both ways.</b> The same market affects the home you're selling, so pricing and timing on both sides matter. And the spread isn't permanent. It can widen again.</p>
+      <p class="ch-src rv">Greater Vancouver REALTORS® area, November 2026, released December 2, 2026.</p>
+    </div>
+  </section>
+
+  <!-- ======================= 05 WHAT TO DO ======================= -->
+  <section class="ch ch--plain" id="ch5">
+    <div class="wrap narrow">
+      <p class="ch-tag rv">05 <i></i> What we'd do</p>
+      <h2 class="rv">Right now, <em>we'd&hellip;</em></h2>
+      <div class="ch-cards rv">
+        <div><h3>Moving up?</h3><p>Price both sides of the move together. The Upgrade Spread, not the rate, decides what it really costs.</p></div>
+        <div><h3>On a variable or HELOC?</h3><p>Check this month's payment. If it makes you nervous, ask your mortgage professional about locking in.</p></div>
+        <div><h3>Renewing in 2027?</h3><p>Start now. Many lenders hold a rate for up to 120 days.</p></div>
+        <div><h3>Selling?</h3><p>Price for today's market. Buyers have options, so the homes that sell are priced right from day one.</p></div>
       </div>
     </div>
   </section>
 
   <!-- ======================= CLOSE ======================= -->
-  <section class="pmr-sec" id="close">
+  <section class="ch ch--cta" id="close" style="--bg:url('/assets/images/journal/boc/sofa-900.jpg');--bg-lg:url('/assets/images/journal/boc/sofa-1800.jpg')">
     <div class="wrap narrow">
-      <div class="pmr-head rv">
-        <h2>The Move-Up <em>Analysis</em></h2>
-        <p>Understand the economics of your next move.</p>
+      <p class="ch-tag rv">The Move-Up Analysis</p>
+      <h2 class="rv">Your two homes. <em>Your real numbers.</em></h2>
+      <p class="ch-cap rv">Benchmarks describe the market. Your move depends on two specific homes, your equity and your financing. Dawar runs the real estate side. Chris runs the financing.</p>
+      <div class="zs-ppl rv">
+        <div class="zs-p"><img src="/assets/images/move-dawar-bw.jpg" alt="Dawar Zada" width="96" height="96" loading="lazy" /><div><b>Dawar Zada</b><span>PREC*, Zada Group</span></div></div>
+        <div class="zs-p"><img src="/assets/images/move-chris-bw.jpg" alt="Chris, Vine Group Mortgage Brokerage" width="96" height="96" loading="lazy" /><div><b>Chris</b><span>Vine Group Mortgage Brokerage</span></div></div>
       </div>
-      <div class="rv">
-        <p>Benchmarks describe the market. Your move depends on two specific homes, your equity and your financing.</p>
-        <p>Using current market data specific to where you're selling and buying, Dawar assesses your home's value, your next property's estimated cost and the financial gap between them. Chris evaluates the financing behind your move.</p>
-        <div class="zs-ppl">
-          <div class="zs-p"><img src="/assets/images/move-dawar-bw.jpg" alt="Dawar Zada" width="120" height="120" loading="lazy" /><div><b>Dawar Zada</b><span>PREC*, Zada Group</span></div></div>
-          <div class="zs-p"><img src="/assets/images/move-chris-bw.jpg" alt="Chris, Vine Group Mortgage Brokerage" width="120" height="120" loading="lazy" /><div><b>Chris</b><span>Vine Group Mortgage Brokerage</span></div></div>
-        </div>
-        <p class="zs-one">One conversation. Real estate and financing.</p>
-        <a class="zs-btn" href="/move">Book your Move-Up Analysis</a>
-      </div>
+      <a class="zs-btn rv" href="/move">Book your Move-Up Analysis</a>
+      <p class="ch-src rv">One conversation. Real estate and financing.</p>
     </div>
   </section>
 
